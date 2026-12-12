@@ -1,0 +1,1238 @@
+[
+    {
+        "id": "971bc0ebce864c8e",
+        "type": "tab",
+        "label": "流程 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "7717c0e32cf68d83",
+        "type": "subflow",
+        "name": "OutEnv Report to Sever",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 220,
+                "y": 220,
+                "wires": [
+                    {
+                        "id": "cedfd885f0a2e6cf"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 940,
+                "y": 220,
+                "wires": [
+                    {
+                        "id": "b4f38981d725cfe5",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "7e29e81b4e29fc30",
+        "type": "subflow",
+        "name": "Temperature Sensor Read",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 180,
+                "y": 300,
+                "wires": [
+                    {
+                        "id": "328a377338ab9855"
+                    },
+                    {
+                        "id": "651e7af5eb54eaee"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 1440,
+                "y": 160,
+                "wires": [
+                    {
+                        "id": "046a999c330fc22d",
+                        "port": 0
+                    },
+                    {
+                        "id": "f9e4c27579f2a480",
+                        "port": 0
+                    }
+                ]
+            },
+            {
+                "x": 460,
+                "y": 360,
+                "wires": [
+                    {
+                        "id": "328a377338ab9855",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "d815e7a7ccbde5f1",
+        "type": "modbus-client",
+        "name": "485 EX200",
+        "clienttype": "serial",
+        "bufferCommands": true,
+        "stateLogEnabled": false,
+        "queueLogEnabled": false,
+        "failureLogEnabled": true,
+        "tcpHost": "127.0.0.1",
+        "tcpPort": "502",
+        "tcpType": "DEFAULT",
+        "serialPort": "/dev/ttyUSB0",
+        "serialType": "RTU-BUFFERD",
+        "serialBaudrate": "9600",
+        "serialDatabits": "8",
+        "serialStopbits": "1",
+        "serialParity": "none",
+        "serialConnectionDelay": "100",
+        "serialAsciiResponseStartDelimiter": "0x3A",
+        "unit_id": "1",
+        "commandDelay": "1",
+        "clientTimeout": "1000",
+        "reconnectOnTimeout": false,
+        "reconnectTimeout": "2000",
+        "parallelUnitIdsAllowed": true,
+        "showWarnings": true,
+        "showLogs": true
+    },
+    {
+        "id": "d63d189c0ab8b3b7",
+        "type": "mqtt-broker",
+        "name": "初始配置",
+        "broker": "192.168.6.6",
+        "port": "",
+        "clientid": "",
+        "autoConnect": false,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "a1f403fd5808b551",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "1c93b695df3c3a4b",
+        "type": "ui_tab",
+        "name": "Tab 1",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "de8744359a3d8076",
+        "type": "ui_group",
+        "name": "Group 1",
+        "tab": "1c93b695df3c3a4b",
+        "order": 1,
+        "disp": true,
+        "width": "30",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "cedfd885f0a2e6cf",
+        "type": "function",
+        "z": "7717c0e32cf68d83",
+        "name": "过滤undefined",
+        "func": "\nif( msg.payload !== undefined )\n{\n\n    return msg;\n}\n\n\n",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 220,
+        "wires": [
+            [
+                "b4f38981d725cfe5"
+            ]
+        ]
+    },
+    {
+        "id": "b4f38981d725cfe5",
+        "type": "function",
+        "z": "7717c0e32cf68d83",
+        "name": "OutEnv to Sever",
+        "func": "function mqttPack(msgObject,subDevicein)\n{\n   let msg = {} ;\n   msg.payload = \n   {\n     ...msgObject\n   } ;\n  \n  // @ts-ignore\n  let siteName = global.get(\"siteName\");\n  const subDevice = subDevicein;\n  siteName = siteName.concat('-', subDevice);\n\n  const array = [msg.payload];\n  msg.payload = { [siteName]: array }\n  return msg;\n}\n\n// @ts-ignore\nmsg = mqttPack(msg.payload, \"OutEnv\");\nreturn msg;\n \n\n",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 760,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "328a377338ab9855",
+        "type": "delay",
+        "z": "7e29e81b4e29fc30",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "2",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 340,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "651e7af5eb54eaee",
+        "type": "function",
+        "z": "7e29e81b4e29fc30",
+        "name": "3码区",
+        "func": "msg.payload = \n{ value: msg.payload, \n  'fc': 3, \n  'unitid': 3, \n  'address': 0 , \n  'quantity': 1 } \nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 280,
+        "wires": [
+            [
+                "9d250b778fd9cd14",
+                "c9b752dc419b28aa"
+            ]
+        ]
+    },
+    {
+        "id": "9d250b778fd9cd14",
+        "type": "modbus-flex-getter",
+        "z": "7e29e81b4e29fc30",
+        "name": "Modbus Read",
+        "showStatusActivities": true,
+        "showErrors": true,
+        "showWarnings": true,
+        "logIOActivities": false,
+        "server": "d815e7a7ccbde5f1",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": true,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 515,
+        "y": 280,
+        "wires": [
+            [
+                "e389ab95764bd3d8",
+                "321078c451458c6c"
+            ],
+            []
+        ],
+        "l": false
+    },
+    {
+        "id": "e389ab95764bd3d8",
+        "type": "function",
+        "z": "7e29e81b4e29fc30",
+        "name": "ESSPP 加Topic",
+        "func": "\nfunction convert16BitSigned(decimalNum) {\n    // 检查输入是否为有效的 16 位无符号整数（0 ~ 65535）\n    if (decimalNum < 0 || decimalNum > 65535 || !Number.isInteger(decimalNum)) {\n        throw new Error(\"输入必须是 0 到 65535 之间的整数\");\n    }\n\n    // 如果是负数（符号位为 1），则转换为补码形式的负数\n    if (decimalNum >= 32768) {\n        return decimalNum - 65536;\n    } else {\n        return decimalNum; // 正数直接返回\n    }\n}\nlet ESSPPTemperature ;\nif( msg.payload !== undefined)\n{\n    ESSPPTemperature = convert16BitSigned(msg.payload[0]);\n    ESSPPTemperature = ESSPPTemperature/10 ;\n\nmsg.payload = \n{\n    ESSPPTemperature: ESSPPTemperature\n\n}\nreturn msg;\n}",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 280,
+        "wires": [
+            [
+                "f62a5cd5315f0ae3",
+                "7d6ab3cae34d23dd"
+            ]
+        ]
+    },
+    {
+        "id": "f62a5cd5315f0ae3",
+        "type": "function",
+        "z": "7e29e81b4e29fc30",
+        "name": "激励产生",
+        "func": "msg.payload = true ;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 700,
+        "y": 500,
+        "wires": [
+            [
+                "cecd137b81e0be26"
+            ]
+        ]
+    },
+    {
+        "id": "7e5319bf7854fa52",
+        "type": "function",
+        "z": "7e29e81b4e29fc30",
+        "name": "ESSPP 485 Offline处理",
+        "func": "\nif( msg.payload === false )\n{\n    let ESSPP_KeyData = global.get(\"ESSPP_KeyData\");\n    ESSPP_KeyData.ESSPPOnline = 0 ;\n    global.set(\"ESSPP_KeyData\", ESSPP_KeyData);\n\n}\n",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1210,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "cecd137b81e0be26",
+        "type": "timer-node",
+        "z": "7e29e81b4e29fc30",
+        "name": "",
+        "topic": "",
+        "timer": "120",
+        "payloadOn": "true",
+        "payloadOnType": "bool",
+        "payloadOff": "false",
+        "payloadOffType": "bool",
+        "x": 910,
+        "y": 500,
+        "wires": [
+            [
+                "7e5319bf7854fa52"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "622e98b1837f6c2b",
+        "type": "inject",
+        "z": "7e29e81b4e29fc30",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 800,
+        "y": 580,
+        "wires": [
+            [
+                "4d3fb2e64e5f2b05"
+            ]
+        ]
+    },
+    {
+        "id": "4d3fb2e64e5f2b05",
+        "type": "function",
+        "z": "7e29e81b4e29fc30",
+        "name": "初始化offline",
+        "func": "msg.payload = false ;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 970,
+        "y": 580,
+        "wires": [
+            [
+                "cbac9313a8b5ebbb"
+            ]
+        ]
+    },
+    {
+        "id": "cbac9313a8b5ebbb",
+        "type": "function",
+        "z": "7e29e81b4e29fc30",
+        "name": "ESSPP 485 Offline处理",
+        "func": "\nif( msg.payload === false )\n{\n    let ESSPP_KeyData = {};\n    ESSPP_KeyData.ESSPPOnline = 0 ;\n    global.set(\"ESSPP_KeyData\", ESSPP_KeyData);\n\n}\n",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1210,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7d6ab3cae34d23dd",
+        "type": "function",
+        "z": "7e29e81b4e29fc30",
+        "name": "TelemetryMode 选择",
+        "func": "if( global.get(\"TelemetryMode\") !== undefined )\n{\n    if (global.get(\"TelemetryMode\") === 1)\n    {\n       return [null,msg] ;\n    }\n    else \n    {\n\n        return [msg, null];\n    } \n}\nelse \n{\n    return [msg, null];\n\n}\n",
+        "outputs": 2,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 980,
+        "y": 260,
+        "wires": [
+            [
+                "046a999c330fc22d"
+            ],
+            [
+                "f9e4c27579f2a480"
+            ]
+        ]
+    },
+    {
+        "id": "046a999c330fc22d",
+        "type": "function",
+        "z": "7e29e81b4e29fc30",
+        "name": "ESSPP调整格式 全部发送",
+        "func": "msg.payload = \n{\n    ESSPPOnline : 1 ,\n    ...msg.payload \n    \n}\n\nglobal.set(\"ESSPP_KeyData\", msg.payload);\n\nmsg.topic = \"ESSPP_KeyData\" ;\nreturn msg;",
+        "outputs": 2,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1230,
+        "y": 180,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "f9e4c27579f2a480",
+        "type": "function",
+        "z": "7e29e81b4e29fc30",
+        "name": "ESSPP调整格式 仅发送变化部分",
+        "func": "\nfunction compareObjects(A, B) {   //注意 A是新的数据 B是老的数据\n  // 初始化 C 为空对象\n  let C = {};\n\n  // 遍历 A 的所有键\n  for (let key in A) {\n    if (B.hasOwnProperty(key)) {\n      // 如果 B 也有这个键\n      if (A[key] !== B[key]) {\n        // 如果值不同，将 A 的键值对放入 C\n        C[key] = A[key];\n      }\n      // 如果值相同，跳过\n    } else {\n      // 如果 B 没有这个键，将 A 的键值对放入 C\n      C[key] = A[key];\n    }\n  }\n\n  // 返回结果对象 C\n  return C;\n}\n\n\nmsg.payload = \n{\n    ESSPPOnline : 1 ,\n    ...msg.payload \n    \n}\n\n\n\nconst ESSPP_KeyData_Last = global.get(\"ESSPP_KeyData\");\nconst ESSPP_KeyData_Last_Filtered = compareObjects(msg.payload, ESSPP_KeyData_Last);\n\n\nglobal.set(\"ESSPP_KeyData\", msg.payload);\nmsg.payload = ESSPP_KeyData_Last_Filtered ;\nmsg.topic = \"ESSPP_KeyData\" ;\nreturn msg;",
+        "outputs": 2,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1240,
+        "y": 340,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "c9b752dc419b28aa",
+        "type": "debug",
+        "z": "7e29e81b4e29fc30",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "321078c451458c6c",
+        "type": "debug",
+        "z": "7e29e81b4e29fc30",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "9cf39d0d8991b484",
+        "type": "function",
+        "z": "971bc0ebce864c8e",
+        "name": "最后检查MQTT连接状态是否正常 并为最后消息加publish topic",
+        "func": "const registerEnable = global.get(\"registerEnable\");\nmsg.topic = global.get(\"Topic\");\nif (registerEnable === true )\n{\n   \n   return msg;\n}",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1430,
+        "y": 840,
+        "wires": [
+            [
+                "a30ec94e1cb616b7"
+            ]
+        ]
+    },
+    {
+        "id": "a30ec94e1cb616b7",
+        "type": "mqtt out",
+        "z": "971bc0ebce864c8e",
+        "name": "初始MQTT注册",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "d63d189c0ab8b3b7",
+        "x": 1765,
+        "y": 820,
+        "wires": [],
+        "l": false
+    },
+    {
+        "id": "c7d5a78c96c93e5e",
+        "type": "subflow:7717c0e32cf68d83",
+        "z": "971bc0ebce864c8e",
+        "name": "",
+        "x": 910,
+        "y": 860,
+        "wires": [
+            [
+                "9cf39d0d8991b484"
+            ]
+        ]
+    },
+    {
+        "id": "ecfac6cc6100e673",
+        "type": "inject",
+        "z": "971bc0ebce864c8e",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 560,
+        "y": 1100,
+        "wires": [
+            [
+                "46e1f4eca18b69f6"
+            ]
+        ]
+    },
+    {
+        "id": "46e1f4eca18b69f6",
+        "type": "function",
+        "z": "971bc0ebce864c8e",
+        "name": "x 累加",
+        "func": "\nlet value = global.get(\"value\");\nlet x = value.SHACHA;\nx = x +100;\nmsg.payload = \n{\n  SHACHA : x\n};\nglobal.set(\"value\",msg.payload);\nmsg.topic =\"SHACHA\"   ; \nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 770,
+        "y": 1100,
+        "wires": [
+            [
+                "c05ae13125318212"
+            ]
+        ]
+    },
+    {
+        "id": "853d605906af9de4",
+        "type": "inject",
+        "z": "971bc0ebce864c8e",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 580,
+        "y": 1180,
+        "wires": [
+            [
+                "b6a6c3de1a09aa01"
+            ]
+        ]
+    },
+    {
+        "id": "b6a6c3de1a09aa01",
+        "type": "function",
+        "z": "971bc0ebce864c8e",
+        "name": "初始化",
+        "func": "let value = {\n    SHACHA : 0\n}\nglobal.set(\"value\", value);\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 770,
+        "y": 1180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6b998c512e20dc2a",
+        "type": "inject",
+        "z": "971bc0ebce864c8e",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 600,
+        "y": 1260,
+        "wires": [
+            [
+                "ea700ce193959559"
+            ]
+        ]
+    },
+    {
+        "id": "ea700ce193959559",
+        "type": "function",
+        "z": "971bc0ebce864c8e",
+        "name": "z 累乘",
+        "func": "\nlet value2 = global.get(\"value2\");\nlet z = value2.SHABI;\nz = z*2\nmsg.payload ={\n\n\n    SHABI:z\n\n\n};\nglobal.set(\"value2\", msg.payload);\nmsg.topic = \"SHABI\"; \nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 810,
+        "y": 1280,
+        "wires": [
+            [
+                "c05ae13125318212"
+            ]
+        ]
+    },
+    {
+        "id": "9c4ca43c5d204b84",
+        "type": "inject",
+        "z": "971bc0ebce864c8e",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.01",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 560,
+        "y": 1360,
+        "wires": [
+            [
+                "bb624f505fcaf430"
+            ]
+        ]
+    },
+    {
+        "id": "bb624f505fcaf430",
+        "type": "function",
+        "z": "971bc0ebce864c8e",
+        "name": "累乘初始化",
+        "func": "\nlet value2 = {\n    SHABI:2\n}\nglobal.set(\"value2\", value2);\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 730,
+        "y": 1340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c05ae13125318212",
+        "type": "join",
+        "z": "971bc0ebce864c8e",
+        "name": "",
+        "mode": "custom",
+        "build": "object",
+        "property": "payload",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "accumulate": true,
+        "timeout": "3",
+        "count": "2",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 990,
+        "y": 1160,
+        "wires": [
+            [
+                "fb27b8227c9cb53f"
+            ]
+        ]
+    },
+    {
+        "id": "fb27b8227c9cb53f",
+        "type": "function",
+        "z": "971bc0ebce864c8e",
+        "name": "function 1",
+        "func": "global.set(\"richardissilly\",msg.payload)\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1160,
+        "y": 1160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9b98b2bf9970b62a",
+        "type": "ui_gauge",
+        "z": "971bc0ebce864c8e",
+        "name": "",
+        "group": "de8744359a3d8076",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "gauge",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 10,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1110,
+        "y": 1520,
+        "wires": []
+    },
+    {
+        "id": "aaa8efc0608106e7",
+        "type": "function",
+        "z": "971bc0ebce864c8e",
+        "name": "显示gauge example",
+        "func": "\nlet value = global.get(\"value\");\nlet x = value.SHACHA;\nmsg.payload = x ;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 880,
+        "y": 1520,
+        "wires": [
+            [
+                "9b98b2bf9970b62a"
+            ]
+        ]
+    },
+    {
+        "id": "d05c8a828108dd69",
+        "type": "inject",
+        "z": "971bc0ebce864c8e",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 640,
+        "y": 1540,
+        "wires": [
+            [
+                "aaa8efc0608106e7"
+            ]
+        ]
+    },
+    {
+        "id": "360571c8cb0e8186",
+        "type": "inject",
+        "z": "971bc0ebce864c8e",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 640,
+        "y": 1640,
+        "wires": [
+            [
+                "217ee324cfb91406"
+            ]
+        ]
+    },
+    {
+        "id": "217ee324cfb91406",
+        "type": "function",
+        "z": "971bc0ebce864c8e",
+        "name": "function 2",
+        "func": "let value2 = global.get(\"richardissilly\");\nlet z = value2.SHABI.SHABI;\nmsg.payload = z;\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 1640,
+        "wires": [
+            [
+                "c2a6f97424ac28e6"
+            ]
+        ]
+    },
+    {
+        "id": "c2a6f97424ac28e6",
+        "type": "ui_gauge",
+        "z": "971bc0ebce864c8e",
+        "name": "",
+        "group": "de8744359a3d8076",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "gauge",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 10,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1010,
+        "y": 1640,
+        "wires": []
+    },
+    {
+        "id": "0efc35781bed4413",
+        "type": "function",
+        "z": "971bc0ebce864c8e",
+        "name": "3码区",
+        "func": "msg.payload = \n{ value: msg.payload, \n  'fc': 3, \n  'unitid': 3, \n  'address': 0 , \n  'quantity': 1 } \nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1010,
+        "y": 1380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "edfdb2e4d2c380e4",
+        "type": "modbus-flex-getter",
+        "z": "971bc0ebce864c8e",
+        "name": "",
+        "showStatusActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "logIOActivities": false,
+        "server": "d815e7a7ccbde5f1",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 1570,
+        "y": 1380,
+        "wires": [
+            [
+                "04febff787ce785f",
+                "680daaaf8e394efd"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "0c77e2f22cf4bdc1",
+        "type": "function",
+        "z": "971bc0ebce864c8e",
+        "name": "function 3",
+        "func": "let value = msg.payload ;\n msg.payload = {\n     value: value,\n     'fc': 3,\n     'unitid': 3,\n     'address': 0,\n     'quantity': 5\n };    \n \n\n\nreturn msg;\n\n\n\n\n\n\n\n",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1380,
+        "y": 1380,
+        "wires": [
+            [
+                "edfdb2e4d2c380e4"
+            ]
+        ]
+    },
+    {
+        "id": "04febff787ce785f",
+        "type": "debug",
+        "z": "971bc0ebce864c8e",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1800,
+        "y": 1320,
+        "wires": []
+    },
+    {
+        "id": "ec613b82c0c6e9e2",
+        "type": "inject",
+        "z": "971bc0ebce864c8e",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1220,
+        "y": 1380,
+        "wires": [
+            [
+                "0c77e2f22cf4bdc1"
+            ]
+        ]
+    },
+    {
+        "id": "680daaaf8e394efd",
+        "type": "function",
+        "z": "971bc0ebce864c8e",
+        "name": "function 4",
+        "func": "let value = msg.payload;\nlet i = msg.payload[2];\nlet x = msg.payload[0];\nx = x/10;\nlet y = msg.payload[3];\n\nswitch(y){\n   case 0:\n       y = 1200;\n       break;\n   case 1:\n       y = 2400;\n       break;\n   case 2:\n       y = 4800;\n       break;\n   case 3:\n       y = 9600;\n       break;\n    case 4:\n        y = 19200;\n        break;\n    case 5:\n        y = null;\n        break;\n    default:\n        y = null;\n        break;\n}\n\nlet z = msg.payload[4]\nlet temp = x;\n\n\n\n\nmsg.payload = {\n    value: value,\n    'temp':x,\n    'address':i,\n    'baud':y,\n    'tc':z\n};    \n\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1820,
+        "y": 1380,
+        "wires": [
+            [
+                "794353bcfe9312d1",
+                "1e63bc435fb51c8b"
+            ]
+        ]
+    },
+    {
+        "id": "794353bcfe9312d1",
+        "type": "debug",
+        "z": "971bc0ebce864c8e",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1980,
+        "y": 1320,
+        "wires": []
+    },
+    {
+        "id": "1e63bc435fb51c8b",
+        "type": "function",
+        "z": "971bc0ebce864c8e",
+        "name": "function 5",
+        "func": "let msg1 = {} ;\n\nlet average = 0;\nlet temp = msg.payload.temp;\nlet sum = context.get('sum')||0;\nlet count = context.get('count')||0;\nsum = temp + sum;\ncount = count + 1;\ncontext.set('sum', sum);\ncontext.set('count', count);\nmsg1.payload = count;\nif (count === 12){\n    average = sum/12;\n    msg.payload = {avg:average};\n    count = 0;\n    sum = 0;\n    context.set('sum', sum);\n    context.set('count', count);\n    return [msg, msg1];\n    \n    \n}else{\n    return [null,msg1];\n    \n}\n\n\n",
+        "outputs": 2,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2060,
+        "y": 1380,
+        "wires": [
+            [
+                "6c62ba06de29f694"
+            ],
+            [
+                "14313592f173e616"
+            ]
+        ]
+    },
+    {
+        "id": "6c62ba06de29f694",
+        "type": "debug",
+        "z": "971bc0ebce864c8e",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2140,
+        "y": 1160,
+        "wires": []
+    },
+    {
+        "id": "14313592f173e616",
+        "type": "debug",
+        "z": "971bc0ebce864c8e",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2220,
+        "y": 1400,
+        "wires": []
+    }
+]
